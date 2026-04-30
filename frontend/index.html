@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constelaciones Históricas 3D</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Import maps para Three.js y D3.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+            "d3": "https://unpkg.com/d3@7.8.5/src/index.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Barra de título y controles -->
+    <div id="header">
+        <h1>Constelaciones Históricas 3D</h1>
+        <div id="controls">
+            <button id="btn-connections" class="toggle-btn">Ver Conexiones</button>
+            <button id="btn-reset" class="control-btn">Reiniciar Vista</button>
+            <select id="filter-category">
+                <option value="all">Todos los Atletas</option>
+                <option value="pionero">Pioneros</option>
+                <option value="leyenda">Leyendas</option>
+                <option value="olimpia">Mr. Olympias</option>
+                <option value="entrenador">Entrenadores</option>
+            </select>
+            <input type="text" id="search-node" placeholder="Buscar personaje...">
+        </div>
+    </div>
+
+    <!-- Panel informativo del nodo -->
+    <div id="info-panel" class="hidden">
+        <button id="info-close">&times;</button>
+        <h3 id="info-title"></h3>
+        <p id="info-year"></p>
+        <p id="info-summary"></p>
+        <p id="info-category"></p>
+        <button id="btn-chat" class="chat-btn">Conversar con este personaje</button>
+    </div>
+
+    <!-- Panel de chat con personaje -->
+    <div id="chat-panel" class="hidden">
+        <div id="chat-header">
+            <img id="chat-avatar" src="" alt="">
+            <div>
+                <h3 id="chat-name"></h3>
+                <span id="chat-status">En línea</span>
+            </div>
+            <button id="chat-close">&times;</button>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Escribe tu pregunta...">
+            <button id="chat-send">Enviar</button>
+        </div>
+    </div>
+
+    <!-- Leyenda de categorías -->
+    <div id="legend">
+        <h4>Categorías</h4>
+        <div class="legend-item"><span class="dot" style="background:#f39c12"></span> Pioneros</div>
+        <div class="legend-item"><span class="dot" style="background:#e74c3c"></span> Leyendas Open</div>
+        <div class="legend-item"><span class="dot" style="background:#3498db"></span> Classic Olympias</div>
+        <div class="legend-item"><span class="dot" style="background:#9b59b6"></span> Entrenadores</div>
+    </div>
+
+    <!-- Contenedor del canvas 3D -->
+    <div id="canvas-container"></div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="hidden"></div>
+
+    <!-- Script principal como módulo -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
